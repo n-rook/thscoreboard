@@ -790,7 +790,7 @@ class Th06NCReplayTestCase(unittest.TestCase):
         r = ParseTestReplay("th6nc_challenge")
         self.assertEqual(r.replay_type, game_ids.ReplayTypes.NC_CHALLENGE)
         self.assertEqual(r.difficulty, 3)
-        self.assertEqual(r.version, "1.15")
+        self.assertEqual(r.version, "1.07")
 
         s2 = r.stages[1]
         self.assertEqual(s2.score, 33761470)
@@ -805,3 +805,47 @@ class Th06NCReplayTestCase(unittest.TestCase):
 
         s5 = r.stages[4]
         self.assertEqual(s5.misses, 258)
+
+
+class Th06NC108ReplayTestCase(unittest.TestCase):
+    def testSpellPractice(self) -> None:
+        r = ParseTestReplay("th6nc_108_spell_practice")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.08")
+        self.assertEqual(r.shot, "ReimuB")
+        self.assertEqual(r.replay_type, game_ids.ReplayTypes.SPELL_PRACTICE)
+        self.assertEqual(r.spell_card_id, 99)
+        self.assertEqual(r.spell_card_id_format, 100)
+        self.assertEqual(r.score, 2027360)
+
+    def testStandard(self) -> None:
+        r = ParseTestReplay("th6nc_108_standard")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.08")
+        self.assertEqual(r.replay_type, game_ids.ReplayTypes.FULL_GAME)
+        self.assertEqual(r.difficulty, 3)
+        self.assertEqual(r.shot, "ReimuB")
+        self.assertEqual(r.score, 231476160)
+        self.assertEqual(len(r.stages), 6)
+
+        s1 = r.stages[0]
+        self.assertEqual(s1.stage, 1)
+        self.assertEqual(s1.score, 11347080)
+        self.assertEqual(s1.lives, 3)
+        self.assertEqual(s1.bombs, 3)
+        self.assertEqual(s1.power, 82)
+
+        s6 = r.stages[5]
+        self.assertEqual(s6.stage, 6)
+        self.assertEqual(s6.score, 231476160)
+
+    def testChallenge(self) -> None:
+        r = ParseTestReplay("th6nc_108_challenge")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.08")
+        self.assertEqual(r.replay_type, game_ids.ReplayTypes.NC_CHALLENGE)
+        self.assertEqual(r.difficulty, 4)
+        self.assertEqual(r.shot, "MarisaB")
+        self.assertEqual(r.score, 429891140)
+        self.assertEqual(len(r.stages), 1)
+        self.assertEqual(r.stages[0].stage, 7)
