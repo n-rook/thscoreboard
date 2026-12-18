@@ -818,6 +818,12 @@ class Th06NC108ReplayTestCase(unittest.TestCase):
         self.assertEqual(r.spell_card_id_format, 100)
         self.assertEqual(r.score, 2027360)
 
+    def testSpellPracticeV109(self) -> None:
+        r = ParseTestReplay("th6nc_109_spell_practice")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.09")
+        self.assertEqual(r.score, 6053030)
+
     def testStandard(self) -> None:
         r = ParseTestReplay("th6nc_108_standard")
         self.assertEqual(r.game, "th06nc")
@@ -839,6 +845,24 @@ class Th06NC108ReplayTestCase(unittest.TestCase):
         self.assertEqual(s6.stage, 6)
         self.assertEqual(s6.score, 231476160)
 
+    def testStandardV109(self) -> None:
+        r = ParseTestReplay("th6nc_109_standard")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.09")
+        self.assertEqual(r.score, 13474700)
+        self.assertEqual(len(r.stages), 2)
+
+        s1 = r.stages[0]
+        self.assertEqual(s1.stage, 1)
+        self.assertEqual(s1.score, 12544120)
+        self.assertEqual(s1.lives, 3)
+        self.assertEqual(s1.bombs, 3)
+        self.assertEqual(s1.power, 85)
+
+        s2 = r.stages[1]
+        self.assertEqual(s2.stage, 2)
+        self.assertEqual(s2.score, 13474700)
+
     def testChallenge(self) -> None:
         r = ParseTestReplay("th6nc_108_challenge")
         self.assertEqual(r.game, "th06nc")
@@ -847,5 +871,13 @@ class Th06NC108ReplayTestCase(unittest.TestCase):
         self.assertEqual(r.difficulty, 4)
         self.assertEqual(r.shot, "MarisaB")
         self.assertEqual(r.score, 429891140)
+        self.assertEqual(len(r.stages), 1)
+        self.assertEqual(r.stages[0].stage, 7)
+
+    def testChallengeV109(self) -> None:
+        r = ParseTestReplay("th6nc_109_challenge")
+        self.assertEqual(r.game, "th06nc")
+        self.assertEqual(r.version, "1.09")
+        self.assertEqual(r.score, 240212890)
         self.assertEqual(len(r.stages), 1)
         self.assertEqual(r.stages[0].stage, 7)
