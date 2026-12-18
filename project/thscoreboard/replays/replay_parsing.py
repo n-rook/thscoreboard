@@ -8,6 +8,7 @@ from . import game_ids
 from .kaitai_parsers import th06
 from .kaitai_parsers import th06c
 from .kaitai_parsers import th06nc
+from .kaitai_parsers import th06nc_108
 from .kaitai_parsers import th07
 from .kaitai_parsers import th08
 from .kaitai_parsers import th09
@@ -237,11 +238,17 @@ def _Parse06c(rep_raw):
     return r
 
 
-def _Parse06nc(rep_raw):
+def _Parse06nc(rep_raw, parser=th06nc.Th06nc):
     cryptdata = bytearray(rep_raw[0x13:])
     key = rep_raw[0x12]
     td.decrypt06(cryptdata, key)
-    replay = th06nc.Th06nc.from_bytes(cryptdata)
+    replay = parser.from_bytes(cryptdata)
+
+    if isinstance(replay, th06nc_108.Th06nc108):
+        header = replay.file_header
+        version = f"{header.version_main}.{header.version_sub:02d}"
+    else:
+        version = "1.07"
 
     shots = ["ReimuA", "ReimuB", "MarisaA", "MarisaB"]
 
@@ -264,7 +271,7 @@ def _Parse06nc(rep_raw):
             name=replay.file_header.name.replace("\x00", ""),
             slowdown=replay.file_header.slowdown,
             replay_type=r_type,
-            version="1.15",
+            version=version,
             spell_card_id=rep_raw[8],
         )
 
@@ -301,7 +308,7 @@ def _Parse06nc(rep_raw):
         name=replay.file_header.name.replace("\x00", ""),
         slowdown=replay.file_header.slowdown,
         replay_type=r_type,
-        version="1.15",
+        version=version,
         stages=rep_stages,
     )
 
@@ -1490,6 +1497,8 @@ def _DetermineTH06version(replay):
         return _Parse06c(replay)
     elif replay[4] in {0x0F}:
         return _Parse06nc(replay)
+    elif int.from_bytes(replay[4:6], "little") == 0x0200:
+        return _Parse06nc(replay, th06nc_108.Th06nc108)
     raise ValueError()
 
 
